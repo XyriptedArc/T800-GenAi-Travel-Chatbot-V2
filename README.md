@@ -122,30 +122,8 @@ Configure these in **Vercel Project Settings → Environment Variables** (or in 
 
 ---
 
-## 🚀 Local Development
-
-```powershell
-cd C:\Users\Mikhail\.gemini\antigravity\scratch\travel-chatbot-vercel
-
-# 1. Create and activate a virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Configure environment variables
-Copy-Item .env.example .env.local
-# Edit .env.local and fill in DATABASE_URL and JWT_SECRET
-
-# 4. Run the FastAPI server locally
-uvicorn app:app --reload --port 8000
-```
-
-Then open:
-- **Homepage:** `http://127.0.0.1:8000/`
-- **GenAI Console:** `http://127.0.0.1:8000/app`
-- **API Docs:** `http://127.0.0.1:8000/api/docs`
+- **Homepage:** `https://travel-chatbot-gamma.vercel.app/`
+- **GenAI Console:** `https://travel-chatbot-gamma.vercel.app/app`
 
 ---
 
