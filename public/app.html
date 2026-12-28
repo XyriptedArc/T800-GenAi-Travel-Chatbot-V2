@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-800 Personal Travel Chatbot · GenAI Console</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- ==================== 1. LOGIN / REGISTER SCREEN ==================== -->
+  <section id="auth-screen" class="hidden">
+    <div class="auth-topbar" style="justify-content:space-between;">
+      <a href="/" class="btn btn-sm" style="text-decoration:none;">← Homepage</a>
+      <button type="button" id="auth-theme-btn" class="btn btn-sm">☀️ Light Mode</button>
+    </div>
+
+    <div class="auth-center">
+      <div class="auth-banner">
+        <span class="t800-badge">T-800 Travel AI · Powered by GenAI</span>
+        <h2>✈️ Personal Travel Chatbot</h2>
+        <p>
+          Sign in or create an account to save your travel conversations on Neon Postgres,
+          analyze travel photos &amp; documents with Vision GenAI, and chat naturally by text or voice.
+        </p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-btn-login">🔐 Login</button>
+          <button type="button" class="auth-tab" id="tab-btn-register">📝 Register New Account</button>
+        </div>
+
+        <div id="auth-alert" class="alert-box alert-error hidden"></div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+          <div class="input-group">
+            <label for="login-user">Username</label>
+            <input id="login-user" class="text-input" type="text" placeholder="Enter your username" autocomplete="username" required>
+          </div>
+          <div class="input-group">
+            <label for="login-pass">Password</label>
+            <input id="login-pass" class="text-input" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden">
+          <div class="input-group">
+            <label for="reg-user">Choose Username</label>
+            <input id="reg-user" class="text-input" type="text" placeholder="3-32 chars (letters, numbers, _ - .)" autocomplete="username" required>
+          </div>
+          <div class="input-group">
+            <label for="reg-pass">Create Password</label>
+            <input id="reg-pass" class="text-input" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" required>
+          </div>
+          <div class="input-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <input id="reg-confirm" class="text-input" type="password" placeholder="Re-enter password" autocomplete="new-password" required>
+          </div>
+          <button type="submit" id="reg-submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. AUTHENTICATED WORKSPACE ==================== -->
+  <section id="workspace-screen" class="hidden">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sidebar-profile">
+        <span class="t800-badge">T-800 GenAI Travel</span>
+        <div class="sidebar-username" id="sb-username">👤 Traveler</div>
+        <div class="sidebar-puter-status" id="sb-puter-status">⏳ Checking Puter.js...</div>
+      </div>
+
+      <button type="button" id="sidebar-theme-btn" class="btn btn-sm btn-block">☀️ Switch to Light Mode</button>
+
+      <div id="sidebar-full-menus">
+        <div class="sidebar-section-title">🧭 Chatbot Menus</div>
+        <div class="nav-list">
+          <button type="button" class="nav-btn active" data-nav="chat">💬 Travel Chatbot</button>
+          <button type="button" class="nav-btn" data-nav="account">⚙️ Account &amp; Security</button>
+          <a href="/" class="nav-btn" style="text-decoration:none; display:block;">🏠 Back to Homepage</a>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section-title">📜 Latest Conversations</div>
+        <button type="button" id="new-chat-btn" class="btn btn-primary btn-sm btn-block">➕ New Travel Chat</button>
+        <div id="conv-list" class="conv-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sb-logout-btn" class="btn btn-sm">🚪 Log Out</button>
+        <button type="button" id="sb-account-btn" class="btn btn-sm">⚙️ Account</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANE -->
+    <div id="main-pane">
+      <!-- FIRST-TIME PUTER.JS ONBOARDING GATE -->
+      <div id="view-gate" class="dashboard-page hidden">
+        <div class="gate-wrapper">
+          <div class="alert-box alert-warn">
+            🔔 <strong>First-Time Registration Notice:</strong> Before accessing the Personal Travel Chatbot,
+            please <strong>sign in to your Puter.js account</strong>. Puter.js powers the Generative AI models,
+            vision photo analysis, and voice transcription directly under your session.
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-head">
+              <div class="t800-eye"></div>
+              <div>
+                <h3 style="margin:0 0 4px;">Step 1: Connect Your Puter.js Account</h3>
+                <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">
+                  Welcome, <strong id="gate-username">Traveler</strong>! Click below to sign in or create a free Puter.js account.
+                </p>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <button type="button" id="gate-signin-btn" class="btn btn-primary">🔐 Sign In / Create Puter.js Account</button>
+              <span id="gate-status-pill" class="hud-pill">Status: Waiting for Puter.js login...</span>
+            </div>
+          </div>
+
+          <button type="button" id="gate-continue-btn" class="btn btn-primary btn-block" disabled>
+            ✅ I Signed In to Puter.js — Enter Travel Chatbot
+          </button>
+        </div>
+      </div>
+
+      <!-- PAGE 1: VIEWPORT-LOCKED GENAI TRAVEL CHATBOT -->
+      <div id="view-chat" class="hidden">
+        <header class="hud-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Menus">☰</button>
+            <span class="brand-dot"></span>
+            <span class="conv-title" id="conv-title">Travel Planning Session</span>
+          </div>
+          <div class="topbar-right">
+            <a href="/" class="hud-pill clickable" style="text-decoration:none;" title="Return to Project Homepage">
+              🏠 Home
+            </a>
+            <span class="hud-pill clickable" id="puter-auth-pill" title="Click to sign in or switch Puter.js account">
+              Puter.js: Checking...
+            </span>
+            <button class="hud-pill clickable" id="quick-theme-btn" type="button" title="Toggle Light / Dark Mode">
+              ☀️ Light
+            </button>
+          </div>
+        </header>
+
+        <main id="chat-scroll" aria-live="polite"></main>
+
+        <section class="terminator-wrapper">
+          <div class="terminator-dock" id="terminator-dock">
+            <div class="t800-header-strip">
+              <div class="t800-eye-cluster">
+                <div class="t800-eye" id="t800-eye" title="T-800 Optical Scanner"></div>
+                <div class="t800-title-stack">
+                  <span class="t800-label">T-800 GENAI CONSOLE</span>
+                  <span class="t800-sub" id="hud-status-readout">SYSTEM READY // PUTER.JS GENAI ONLINE</span>
+                </div>
+              </div>
+
+              <div class="t800-controls">
+                <select id="model-select" class="t800-select" title="Select Puter.js GenAI Model">
+                  <option value="gpt-4o-mini">gpt-4o-mini [Vision]</option>
+                  <option value="gpt-4o">gpt-4o [Vision]</option>
+                  <option value="claude-sonnet-4">claude-sonnet-4 [Vision]</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash [Vision]</option>
+                  <option value="deepseek-chat">deepseek-chat</option>
+                  <option value="o3-mini">o3-mini</option>
+                </select>
+
+                <select id="voice-lang" class="t800-select" style="max-width:96px;" title="Voice Recognition Language">
+                  <option value="en-US">EN-US</option>
+                  <option value="id-ID">ID-ID</option>
+                  <option value="en-GB">EN-GB</option>
+                  <option value="ja-JP">JA-JP</option>
+                  <option value="es-ES">ES-ES</option>
+                  <option value="fr-FR">FR-FR</option>
+                  <option value="zh-CN">ZH-CN</option>
+                </select>
+
+                <label class="t800-chip-toggle" title="Automatically submit after voice dictation stops">
+                  <input type="checkbox" id="voice-autosend">
+                  Auto-Send
+                </label>
+              </div>
+            </div>
+
+            <div id="attachment-tray"></div>
+
+            <div class="t800-input-row">
+              <input type="file" id="file-input" multiple accept="image/*,.csv,.txt,.json,.md,audio/*" style="display:none">
+              <button type="button" id="upload-btn" class="t800-icon-btn" title="Attach travel photos, CSV/text files, or audio">📎</button>
+              <button type="button" id="voice-btn" class="t800-icon-btn" title="Voice Recognition (Speak to chat)">🎤</button>
+              <textarea
+                id="prompt-input"
+                rows="1"
+                placeholder="Ask anything about destinations, trips, budgets, local food, attach photos/files, or click 🎤 to speak..."
+              ></textarea>
+              <button type="button" id="send-btn" class="t800-send-btn">SEND</button>
+            </div>
+
+            <div class="status-line">
+              <span>Drag &amp; drop photos, files, or audio here, paste screenshots, or press Enter to send (Shift+Enter for newline).</span>
+              <span id="voice-live" class="voice-live-text"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE 2: ACCOUNT & SECURITY -->
+      <div id="view-account" class="dashboard-page hidden">
+        <div class="page-header">
+          <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+          <h1>⚙️ Account &amp; Security</h1>
+        </div>
+        <p class="page-caption">Manage your Neon Postgres profile, Puter.js GenAI connection, and account data.</p>
+
+        <div class="grid-2">
+          <div class="panel-card">
+            <h3>👤 Profile Overview</h3>
+            <ul id="acc-profile-list" style="font-size:13.5px; line-height:1.8; padding-left:18px; margin:0 0 14px;"></ul>
+            <button type="button" id="acc-logout-btn" class="btn btn-primary btn-block">🚪 Log Out Now</button>
+          </div>
+
+          <div class="panel-card">
+            <h3>🔗 Reconnect / Switch Puter.js Account</h3>
+            <p style="font-size:13px; color:var(--text-secondary); margin:0 0 12px;">
+              Link or switch the Puter.js session used for Generative AI chat, vision photo analysis, and voice transcription.
+            </p>
+            <button type="button" id="acc-puter-btn" class="btn btn-block">🔐 Sign In / Switch Puter.js Account</button>
+            <div id="acc-puter-status" style="margin-top:10px; font-size:12.5px; color:var(--text-secondary);"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="border-color:rgba(255,30,60,0.45);">
+          <h3 style="color:var(--t800-crimson);">🗑️ Danger Zone — Delete Account</h3>
+          <div class="alert-box alert-warn">
+            Deleting your account permanently erases your login credentials, all saved travel conversations,
+            and message history from Neon Postgres. This cannot be undone.
+          </div>
+          <form id="delete-account-form">
+            <div class="input-group">
+              <label for="del-acc-pass">Enter your current password to confirm account deletion:</label>
+              <input id="del-acc-pass" type="password" class="text-input" required>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; margin-bottom:14px;">
+              <input type="checkbox" id="del-acc-chk" style="accent-color:var(--t800-crimson);">
+              I understand my account and all saved chats will be permanently deleted.
+            </label>
+            <button type="submit" class="btn btn-primary">Permanently Delete My Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script src="/app-core.js"></script>
+  <script src="/app-chat.js"></script>
+  <script src="/app-pages.js"></script>
+</body>
+</html>
