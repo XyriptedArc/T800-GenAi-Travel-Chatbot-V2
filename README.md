@@ -90,8 +90,6 @@ travel-chatbot-vercel/
     └── favicon.svg         # T-800 optical scanner icon
 ```
 
----
-
 ## 📡 API Endpoints
 
 | Method | Endpoint | Auth | Description |
@@ -119,11 +117,6 @@ Configure these in **Vercel Project Settings → Environment Variables** (or in 
 | :--- | :---: | :--- |
 | `DATABASE_URL` | ✅ | Neon Serverless Postgres connection string (auto-injected by Vercel Marketplace) |
 | `JWT_SECRET` | ✅ | High-entropy secret used to sign stateless HS256 session tokens |
-
----
-
-- **Homepage:** `https://travel-chatbot-gamma.vercel.app/`
-- **GenAI Console:** `https://travel-chatbot-gamma.vercel.app/app`
 
 ---
 
