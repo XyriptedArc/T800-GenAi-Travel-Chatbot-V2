@@ -9,12 +9,3 @@ Serverless Vercel edition of the **T-800 Personal Travel Chatbot**, powered 100%
 ## Environment Variables (Configured on Vercel)
 - `DATABASE_URL` — Auto-provisioned by the **Neon Postgres** Vercel Marketplace integration.
 - `JWT_SECRET` — Secret key for signing stateless session JWTs.
-
-## Local Development
-```powershell
-cd C:\Users\Mikhail\.gemini\antigravity\scratch\travel-chatbot-vercel
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-# Copy .env.example to .env.local and fill in DATABASE_URL + JWT_SECRET
-.\.venv\Scripts\uvicorn app:app --reload --port 8000
-```
