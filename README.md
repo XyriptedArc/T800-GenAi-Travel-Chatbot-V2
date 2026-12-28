@@ -90,6 +90,7 @@ travel-chatbot-vercel/
     └── favicon.svg         # T-800 optical scanner icon
 ```
 
+---
 ## 📡 API Endpoints
 
 | Method | Endpoint | Auth | Description |
