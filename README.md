@@ -134,7 +134,7 @@ Configure these in **Vercel Project Settings → Environment Variables** (or in 
 | Name | Role |
 | :--- | :--- |
 | **Mikhail Elyaskoor Suryana** | Co-Creator · UI & GenAI Design |
-| **Kennard Eggbert Wibowo** | Co-Creator · Puter.js & Full-Stack |
+| **Kennard Egbert Wibowo** | Co-Creator · Puter.js & Full-Stack |
 
 ---
 
