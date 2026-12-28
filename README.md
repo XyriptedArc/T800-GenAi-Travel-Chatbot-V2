@@ -23,8 +23,6 @@
 | **GenAI Console (`/app`)** | [travel-chatbot-gamma.vercel.app/app](https://travel-chatbot-gamma.vercel.app/app) | T-800 Personal Travel Chatbot workspace with multi-model LLM, Vision & voice |
 | **Health Check** | [/api/health?deep=1](https://travel-chatbot-gamma.vercel.app/api/health?deep=1) | Live status check for FastAPI runtime, Neon Postgres tables & JWT configuration |
 
-> **Backup alias:** [travel-chatbot-telur-rebus.vercel.app](https://travel-chatbot-telur-rebus.vercel.app/)
-
 ---
 
 ## ✨ Key Features
